@@ -16,7 +16,9 @@ class FilterTests(unittest.TestCase):
         self.assertEqual([tab.label for tab in app.tabs], [
             "Overview", "Platform Comparison", "Campaign Details", "Time Series"])
         self.assertIn(f"{expected:,} record", app.markdown[0].value)
-        for tab in app.tabs[1:]:
+        score = app.tabs[1].dataframe[0].value
+        self.assertEqual(score.iloc[-1]["Clicks"], int(app.metric[1].value.replace(",", "")))
+        for tab in app.tabs[2:]:
             self.assertEqual(tab.dataframe[0].value.Records.sum(), expected)
 
     def test_platforms_campaigns_and_reset(self):

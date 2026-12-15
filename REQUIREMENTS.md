@@ -34,3 +34,10 @@ Weeks start at the selection start. For comparisons shift prior dates forward
 by the selection length before grouping, including for calendar months.
 The dashed ROI benchmark uses total spend and revenue. Omit undefined
 ROI from ROI rankings. The other tabs retain Cycle 3 counts.
+
+## Cycle 5A
+Compare platforms within the shared selection. Compute portfolio ratios
+from totals. Bubble area represents conversions with a minimum visible
+marker size. Compare mean platform investment or traffic against the
+portfolio ROI, conversion rate or CPA. Show spend, conversion and revenue
+shares, two efficiency charts and a sortable downloadable scorecard.

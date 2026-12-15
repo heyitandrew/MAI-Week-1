@@ -26,7 +26,7 @@ class OverviewTests(unittest.TestCase):
 
     def test_controls(self):
         app = AppTest.from_file("../app.py").run(timeout=10)
-        self.assertEqual(len(app.get("plotly_chart")), 3)
+        self.assertEqual(len(app.get("plotly_chart")), 7)
         self.assertIn("42% of conversions", app.info[0].value)
         app.toggle[0].set_value(True).run()
         self.assertIn("No complete", app.sidebar.info[0].value)

@@ -5,6 +5,7 @@ import streamlit as st
 from src.data_loader import load_data
 from src.period_filters import filter_data
 from src.overview import render_overview
+from src.platform_view import render_platforms
 
 st.set_page_config(page_title="Campaign Dashboard", layout="wide")
 st.title("Marketing Performance")
@@ -59,10 +60,8 @@ with overview.expander("Source data preview"):
     preview["roi_pct"] = preview.roi_pct.map("{:.2f}%".format, na_action="ignore").fillna("N/A")
     st.dataframe(preview, hide_index=True, width="stretch")
 
-# These counts let us verify that each view receives the same filtered rows.
 with platforms:
-    st.caption(record_count + " · Grouped by platform")
-    st.dataframe(df.groupby("platform").size().reset_index(name="Records"), hide_index=True)
+    render_platforms(df)
 
 with campaigns:
     st.caption(record_count + " · Grouped by campaign")

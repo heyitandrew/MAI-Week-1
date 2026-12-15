@@ -39,3 +39,9 @@ account for 42% of conversions on 35% of spend. Choose 30D and turn on
 Compare periods to compare June with May 2–31. Hover over the dashed line
 to see the original dates. Use Reset filters to restore the full sample.
 The expandable preview below the rankings retains the first ten records.
+
+## Cycle 5A · Platform Comparison
+Select 30D and verify June shows 360 records. Select All time and check
+Google Ads leads ROI at 99.60%. Switch the scatter axes to clicks and
+CPA, then download the scorecard. Percentage columns are in percentage
+points (63.87 represents 63.87%). Undefined ratios export as blank cells.
