@@ -32,3 +32,10 @@ Choose January 1, 2026 twice to select one day. Expect $329.40 spend,
 175 clicks, 5 conversions and 69.23% ROI. Switch tabs to verify each view
 has one matching record. Reset filters restores 2,172 records.
 The three comparison and detail tabs currently show grouped record counts.
+
+## Cycle 4 · Overview
+Select All time. Weekly conversions should peak at 473. Google Ads should
+account for 42% of conversions on 35% of spend. Choose 30D and turn on
+Compare periods to compare June with May 2–31. Hover over the dashed line
+to see the original dates. Use Reset filters to restore the full sample.
+The expandable preview below the rankings retains the first ten records.

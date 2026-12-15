@@ -2,3 +2,16 @@
 gatherUsageStats = false
 [server]
 address = "127.0.0.1"
+
+[theme]
+base = "light"
+primaryColor = "#255DF5"
+backgroundColor = "#F6F8FC"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#101D38"
+borderColor = "#DBE3EE"
+baseRadius = "0.65rem"
+
+[theme.sidebar]
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8FC"

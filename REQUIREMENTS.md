@@ -25,3 +25,12 @@ Apply one inclusive date range and shared platform and campaign filters
 before computing metrics or displaying any tab. Empty lists include all
 available options. Drop invalid campaign selections when platforms change.
 Reset restores all records. Show guidance for incomplete dates or no matches.
+
+## Cycle 4
+The Overview displays KPI cards, a data-driven insight, trend and platform
+charts, campaign rankings and efficiency measures. Quick ranges end at
+the latest CSV date. Comparisons require daily coverage in both ranges.
+Weeks start at the selection start. For comparisons shift prior dates forward
+by the selection length before grouping, including for calendar months.
+The dashed ROI benchmark uses total spend and revenue. Omit undefined
+ROI from ROI rankings. The other tabs retain Cycle 3 counts.

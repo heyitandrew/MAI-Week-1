@@ -15,7 +15,7 @@ class FilterTests(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertEqual([tab.label for tab in app.tabs], [
             "Overview", "Platform Comparison", "Campaign Details", "Time Series"])
-        self.assertIn(f"{expected:,} record", app.tabs[0].markdown[0].value)
+        self.assertIn(f"{expected:,} record", app.markdown[0].value)
         for tab in app.tabs[1:]:
             self.assertEqual(tab.dataframe[0].value.Records.sum(), expected)
 
