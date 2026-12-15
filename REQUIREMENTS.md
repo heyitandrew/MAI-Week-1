@@ -8,3 +8,14 @@ Each row represents one campaign on one date. Spend and revenue are USD.
 A conversion is a purchase. For this exercise ROI (%) = 100 × (total revenue − total spend) / total spend.
 Return N/A for zero spend. The roi_pct column is a rounded row-level check only. Never average it.
 With all filters cleared expect $396,849.76 spend, 320,380 clicks, 6,342 purchases and 63.87% ROI.
+
+## Cycle 2
+Require date (YYYY-MM-DD), platform, campaign, impressions, clicks, conversions,
+spend, revenue and roi_pct. Trim surrounding whitespace. Stop and explain
+errors rather than discarding rows. Campaigns are unique per platform and
+date. Counts must be nonnegative whole numbers with impressions >= clicks
+>= conversions. USD amounts must be nonnegative. Check the row ROI to
+two decimal places when spend is positive. Ignore ROI when spend is zero.
+Compute CPC as spend / clicks, CPA as spend / conversions and conversion
+rate (%) as 100 × conversions / clicks. Undefined ratios display as N/A.
+Show spend, clicks, conversions and ROI, dataset coverage and the first ten rows.

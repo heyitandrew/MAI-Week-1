@@ -1,6 +1,6 @@
 # Campaign Dashboard · Week 1
 
-On the configured Mac, double-click Start.command to launch the placeholder.
+On the configured Mac, double-click Start.command to launch the dashboard.
 Press Control+C in Terminal to stop it.
 
 ## Fresh installation
@@ -10,11 +10,18 @@ Run these commands from the project folder with Python 3.10 installed.
 python3 -m venv .venv  # Create an isolated Python environment
 source .venv/bin/activate  # Use that environment in this terminal
 python -m pip install -r requirements.txt  # Install the dashboard packages
-python -m unittest discover -s tests  # Check that the title renders
+python -m unittest discover -s tests  # Test calculations, CSV validation and the dashboard
 python -m streamlit run app.py  # Launch the local server
 ```
 
-app.py displays the landing page. The .streamlit folder configures local access.
-Keep source CSVs in data/ and future calculation modules in src/.
+app.py displays the four KPIs, dataset summary and first ten rows. The .streamlit folder configures local access.
+Keep source CSVs in data/ and calculation modules in src/.
 Git ignores local CSVs and the virtual environment. The portable archive
 requires a fresh installation. The startup test uses built-in unittest.
+
+The ZIP includes sample data. For a Git checkout without the CSV, run
+`python generate_mock_data.py` before testing. This replaces the sample file.
+On each rerun, Streamlit reads the file and reuses the parsed table if the
+contents are unchanged. To check the app manually, compare the four cards
+with REQUIREMENTS.md and confirm the first preview row shows Google Ads
+on January 1, 2026 with $329.40 spend.
