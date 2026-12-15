@@ -6,6 +6,7 @@ import streamlit as st
 from src.analytics import change, grouped, insight
 from src.charts import platform_chart, trend_chart
 from src.metrics import calculate_metrics
+from src.reporting import HELP
 
 METRICS = {"Conversions": "conversions", "Clicks": "clicks", "Spend": "spend",
            "ROI": "roi_pct", "Revenue": "revenue"}
@@ -22,7 +23,7 @@ def cards(totals, previous):
         delta = change(key, value, prior.get(key))
         col.metric(label, fmt.format(value) if value is not None else "N/A",
                    delta=delta, delta_color="off" if key == "spend" else "normal",
-                   border=True, icon=f":material/{icon}:")
+                   border=True, help=HELP.get(label), icon=f":material/{icon}:")
     if prior:
         st.caption(f"Compared with {previous.date.min():%b %d} – {previous.date.max():%b %d, %Y} · "
                    "ROI changes in percentage points · Undefined changes omitted")

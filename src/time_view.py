@@ -27,7 +27,8 @@ def time_table(df, interval, split):
 
 
 def history(table, metric):
-    fig = canvas(320)
+    fig = canvas(350)
+    fig.update_layout(margin_l=76, margin_b=40, margin_r=36)
     split = "Platform" in table
     groups = table.groupby("Platform") if split else [("All selected", table)]
     for name, part in groups:
@@ -39,7 +40,7 @@ def history(table, metric):
                         hovertemplate="%{customdata}<br>%{text}")
     fig.update_layout(showlegend=split, legend=dict(orientation="h", y=1.17),
                       hovermode="x unified", margin_t=50 if split else 10)
-    fig.update_yaxes(title=metric, rangemode="tozero", gridcolor="#E3EBF5",
+    fig.update_yaxes(title=metric, automargin=True, rangemode="tozero", gridcolor="#E3EBF5",
                      tickprefix="$" if metric in ("Spend","Revenue","CPA","CPC","CPM") else "",
                      ticksuffix="%" if metric in ("ROI","CVR","CTR") else "×" if metric=="ROAS" else "")
     fig.update_xaxes(tickformat="%b %d", nticks=9)

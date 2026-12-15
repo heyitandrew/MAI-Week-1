@@ -10,10 +10,11 @@ from src.period_filters import filter_data
 from src.overview import render_overview
 from src.platform_view import render_platforms
 
-st.set_page_config(page_title="Campaign Dashboard", layout="wide")
+st.set_page_config(page_title="Marketing Performance", layout="wide")
 st.title("Marketing Performance")
 st.html("""
 <style>
+@media (max-width: 760px) { .stMainBlockContainer {padding-inline:1rem} .stMainBlockContainer h1 {font-size:1.6rem} }
 .stMainBlockContainer {padding-top:3.6rem;padding-bottom:2rem}
 .stMainBlockContainer h1 {font-size:2rem;letter-spacing:-.03em;padding-bottom:.2rem}
 .stMainBlockContainer [data-testid="stVerticalBlock"] {gap:.75rem}

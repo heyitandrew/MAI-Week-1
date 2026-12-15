@@ -41,3 +41,10 @@ from totals. Bubble area represents conversions with a minimum visible
 marker size. Compare mean platform investment or traffic against the
 portfolio ROI, conversion rate or CPA. Show spend, conversion and revenue
 shares, two efficiency charts and a sortable downloadable scorecard.
+
+## Cycles 5B–7
+Use shared filters throughout. Offer a sortable campaign table and a
+single-campaign performance chart. Support daily, weekly and monthly
+platform or combined trends. Export the filtered campaign and time reports.
+Show undefined ratios as N/A and include an accessible glossary. Test
+the packaged sample and preserve the original CSV. Distribution is local.

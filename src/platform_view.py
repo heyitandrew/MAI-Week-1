@@ -4,6 +4,7 @@ import pandas as pd
 import streamlit as st
 
 from src.platform_charts import color, contribution, efficiency, scatter
+from src.reporting import HELP
 from src.platform_metrics import FORMATS, display, insight, scorecard, shares, summarize
 
 NAMES = {"CPA": "Cost per acquisition", "CPC": "Cost per click", "CPM": "Cost per 1,000 impressions",
@@ -51,7 +52,7 @@ def render_table(table):
                            file_name="platform-comparison.csv", mime="text/csv",
                            icon=":material/download:", on_click="ignore")
     styled = table.style.format({k: FORMATS[k] for k in table if k in FORMATS}, na_rep="N/A")
-    config = {key: st.column_config.NumberColumn(help=NAMES[key]) for key in table if key in NAMES}
+    config = {key: st.column_config.NumberColumn(help=HELP[key]) for key in table if key in NAMES}
     st.dataframe(styled.apply(style_column), hide_index=True, width="stretch", column_config=config)
     st.caption("Green marks the strongest efficiency value and red the weakest. Blue shows the filtered total.")
 

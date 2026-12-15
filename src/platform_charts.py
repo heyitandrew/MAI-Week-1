@@ -52,7 +52,7 @@ def contribution(parts):
                     textposition="outside", cliponaxis=False,
                     hovertemplate="%{y} · "+key+" %{x:.1f}%<extra></extra>")
     fig.update_layout(barmode="group", showlegend=True, legend=dict(
-        orientation="h", y=1.02, yanchor="bottom", font_size=11), margin_t=38, margin_r=34)
+        orientation="h", y=1.02, yanchor="bottom", font_size=11), margin_t=38, margin_r=34, margin_b=32)
     fig.update_xaxes(ticksuffix="%", rangemode="tozero", gridcolor="#E5ECF6", nticks=5)
     fig.update_yaxes(autorange="reversed", ticksuffix="  ", automargin=True)
     return fig
@@ -69,7 +69,7 @@ def efficiency(platforms, total, metric):
     if total[metric] is not None:
         fig.add_vline(x=total[metric], line_dash="dash", line_width=1.3,
                       line_color="#667790", layer="below")
-    fig.update_layout(margin_r=68)
+    fig.update_layout(margin_r=68, margin_b=30)
     fig.update_xaxes(rangemode="tozero", showgrid=True, gridcolor="#E5ECF6", nticks=5,
                      tickprefix="$" if metric in ("CPA", "CPM", "CPC") else "",
                      ticksuffix="×" if metric == "ROAS" else "%" if metric in ("CVR","CTR","ROI") else "")

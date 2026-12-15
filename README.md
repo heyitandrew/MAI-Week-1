@@ -1,47 +1,53 @@
-# Campaign Dashboard · Week 1
+# Marketing Performance
+MAI Week 1 · Andrew Chang
 
-On the configured Mac, double-click Start.command to launch the dashboard.
-Press Control+C in Terminal to stop it.
+This Streamlit dashboard compares paid advertising for a fictional running
+store from January through June 2026. All 2,172 daily campaign records
+are simulated. No account or API key is required.
 
-## Fresh installation
-Run these commands from the project folder with Python 3.10 installed.
+## Run the app
+On the configured Mac, double-click Start.command. To start from the ZIP,
+extract it and open Terminal in the campaign-dashboard folder. With Python
+3.10 installed, run the following commands.
 
 ```sh
-python3 -m venv .venv  # Create an isolated Python environment
-source .venv/bin/activate  # Use that environment in this terminal
-python -m pip install -r requirements.txt  # Install the dashboard packages
-python -m unittest discover -s tests  # Test calculations, CSV validation and the dashboard
-python -m streamlit run app.py  # Launch the local server
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+python -m streamlit run app.py
 ```
 
-app.py displays the four KPIs, dataset summary and first ten rows. The .streamlit folder configures local access.
-Keep source CSVs in data/ and calculation modules in src/.
-Git ignores local CSVs and the virtual environment. The portable archive
-requires a fresh installation. The startup test uses built-in unittest.
+Open the local URL printed in Terminal. Stop the server with Control+C.
+Run `python -m unittest discover -s tests` in the activated environment.
+The ZIP includes data/mock_campaigns.csv. A fresh Git checkout excludes
+local CSVs. Use `python generate_mock_data.py` to recreate the sample from
+seed 42 if missing. This command overwrites the sample.
 
-The ZIP includes sample data. For a Git checkout without the CSV, run
-`python generate_mock_data.py` before testing. This replaces the sample file.
-On each rerun, Streamlit reads the file and reuses the parsed table if the
-contents are unchanged. To check the app manually, compare the four cards
-with REQUIREMENTS.md and confirm the first preview row shows Google Ads
-on January 1, 2026 with $329.40 spend.
+## Three-minute walkthrough
+1. Open Overview with All time selected. Check $396,849.76 in spend,
+   320,380 clicks, 6,342 conversions and 63.87% ROI. Select 30D and
+   Compare periods to see June against May 2–31. This toggle affects Overview.
+2. Reset filters and open Platform Comparison. Google Ads has 41.7% of
+   conversions on 34.5% of spend. Change the scatter axes to Clicks and CPA.
+3. In Campaign Details inspect Google Ads · Cart Recovery. Its 836 purchases
+   and 212.14% ROI reflect the full six months. Sort by ROI to find campaigns
+   below break-even. Download CSV exports all campaigns in the shared filters.
+4. In Time Series choose Combined and Weekly conversions. Look for 473
+   conversions during the May promotion. Switch to Monthly and By platform.
+   The period table and its download follow the grouping choices.
 
-## Cycle 3 walkthrough
-Open the sidebar and select Google Ads, then Google Ads - New Arrivals.
-Choose January 1, 2026 twice to select one day. Expect $329.40 spend,
-175 clicks, 5 conversions and 69.23% ROI. Switch tabs to verify each view
-has one matching record. Reset filters restores 2,172 records.
-The three comparison and detail tabs currently show grouped record counts.
+## Interpreting the data
+Sidebar dates include both endpoints. Empty lists include all options.
+Weekly windows start on the first matching date. Partial weeks and months
+can have fewer observations. Each conversion represents a purchase.
+ROI uses ad spend alone and excludes product and operating costs. Ratios
+use group totals. Undefined values export as blank cells. Percentages
+are already scaled, so 63.87 means 63.87%. See the sidebar glossary for
+formulas. Historical performance does not predict incremental returns.
 
-## Cycle 4 · Overview
-Select All time. Weekly conversions should peak at 473. Google Ads should
-account for 42% of conversions on 35% of spend. Choose 30D and turn on
-Compare periods to compare June with May 2–31. Hover over the dashed line
-to see the original dates. Use Reset filters to restore the full sample.
-The expandable preview below the rankings retains the first ten records.
-
-## Cycle 5A · Platform Comparison
-Select 30D and verify June shows 360 records. Select All time and check
-Google Ads leads ROI at 99.60%. Switch the scatter axes to clicks and
-CPA, then download the scorecard. Percentage columns are in percentage
-points (63.87 represents 63.87%). Undefined ratios export as blank cells.
+## Project guide
+app.py assembles the tabs. src/data_loader.py validates the input and
+src/period_filters.py supplies the shared selection. src/metrics.py and
+src/platform_metrics.py calculate metrics. The view files handle display.
+src/reporting.py provides formatted tables, downloads and definitions.
+tests/ contains calculation, input validation and Streamlit interaction tests.

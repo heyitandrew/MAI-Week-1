@@ -18,6 +18,7 @@ def canvas(height):
 
 def trend_chart(df, previous, interval, metric):
     fig = canvas(236)
+    fig.update_layout(margin_l=58, margin_b=36, margin_r=30)
     currency = metric in ("spend", "revenue")
     prefix = "$" if currency else ""
     suffix = "%" if metric == "roi_pct" else ""
