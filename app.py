@@ -2,6 +2,9 @@ from pathlib import Path
 
 import streamlit as st
 
+from src.campaign_view import render_campaigns
+from src.time_view import render_time
+from src.reporting import HELP
 from src.data_loader import load_data
 from src.period_filters import filter_data
 from src.overview import render_overview
@@ -64,11 +67,12 @@ with platforms:
     render_platforms(df)
 
 with campaigns:
-    st.caption(record_count + " · Grouped by campaign")
-    counts = df.groupby(["platform", "campaign"]).size().reset_index(name="Records")
-    st.dataframe(counts, hide_index=True)
+    render_campaigns(df)
 
 with trends:
-    st.caption(record_count + " · Grouped by day")
-    daily = df.groupby(df.date.dt.date).size().reset_index(name="Records")
-    st.dataframe(daily, hide_index=True)
+    render_time(df)
+
+with st.sidebar.expander("Metric definitions"):
+    for abbreviation, definition in HELP.items():
+        st.markdown(f"**{abbreviation}**  {definition}")
+    st.caption("A conversion is a purchase. Undefined ratios appear as N/A.")

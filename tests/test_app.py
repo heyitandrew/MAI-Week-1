@@ -10,7 +10,7 @@ class DashboardTest(unittest.TestCase):
         self.assertFalse(app.exception)
         self.assertFalse(app.error)
         self.assertEqual(app.title[0].value, "Marketing Performance")
-        self.assertEqual([card.value for card in app.metric],
+        self.assertEqual([card.value for card in app.tabs[0].metric],
                          ["$396,849.76", "320,380", "6,342", "63.87%"])
         self.assertIn("2,172 records · 4 platforms · 12 campaigns", app.markdown[0].value)
         self.assertEqual(app.dataframe[0].value.shape, (10, 9))

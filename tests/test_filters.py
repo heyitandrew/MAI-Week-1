@@ -35,7 +35,7 @@ class FilterTests(unittest.TestCase):
         day = date(2026, 1, 1)
         app.date_input[0].set_value((day, day)).run()
         self.check_views(1)
-        self.assertEqual([m.value for m in app.metric], ["$329.40", "175", "5", "69.23%"])
+        self.assertEqual([m.value for m in app.tabs[0].metric], ["$329.40", "175", "5", "69.23%"])
         app.button[0].click().run()
         self.check_views(2172)
         self.assertEqual(app.metric[0].value, "$396,849.76")
