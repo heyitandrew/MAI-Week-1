@@ -25,3 +25,10 @@ On each rerun, Streamlit reads the file and reuses the parsed table if the
 contents are unchanged. To check the app manually, compare the four cards
 with REQUIREMENTS.md and confirm the first preview row shows Google Ads
 on January 1, 2026 with $329.40 spend.
+
+## Cycle 3 walkthrough
+Open the sidebar and select Google Ads, then Google Ads - New Arrivals.
+Choose January 1, 2026 twice to select one day. Expect $329.40 spend,
+175 clicks, 5 conversions and 69.23% ROI. Switch tabs to verify each view
+has one matching record. Reset filters restores 2,172 records.
+The three comparison and detail tabs currently show grouped record counts.

@@ -19,3 +19,9 @@ two decimal places when spend is positive. Ignore ROI when spend is zero.
 Compute CPC as spend / clicks, CPA as spend / conversions and conversion
 rate (%) as 100 × conversions / clicks. Undefined ratios display as N/A.
 Show spend, clicks, conversions and ROI, dataset coverage and the first ten rows.
+
+## Cycle 3
+Apply one inclusive date range and shared platform and campaign filters
+before computing metrics or displaying any tab. Empty lists include all
+available options. Drop invalid campaign selections when platforms change.
+Reset restores all records. Show guidance for incomplete dates or no matches.
