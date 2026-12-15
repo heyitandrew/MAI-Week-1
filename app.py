@@ -3,7 +3,7 @@ from pathlib import Path
 import streamlit as st
 
 from src.data_loader import load_data
-from src.filters import filter_data
+from src.period_filters import filter_data
 from src.overview import render_overview
 
 st.set_page_config(page_title="Campaign Dashboard", layout="wide")
