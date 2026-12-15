@@ -1,27 +1,26 @@
-# Marketing Performance
-MAI Week 1 · Andrew Chang
+# MAI-Week-1
+Marketing Analytics App · Andrew Chang
 
 This Streamlit dashboard compares paid advertising for a fictional running
 store from January through June 2026. All 2,172 daily campaign records
 are simulated. No account or API key is required.
 
 ## Run the app
-On the configured Mac, double-click Start.command. To start from the ZIP,
-extract it and open Terminal in the campaign-dashboard folder. With Python
-3.10 installed, run the following commands.
+Open Terminal in the project folder. With Python 3.10 installed, run the
+following commands on macOS or Linux. The sample is generated locally
+because Git excludes campaign CSVs.
 
 ```sh
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
+test -f data/mock_campaigns.csv || python generate_mock_data.py
 python -m streamlit run app.py
 ```
 
 Open the local URL printed in Terminal. Stop the server with Control+C.
 Run `python -m unittest discover -s tests` in the activated environment.
-The ZIP includes data/mock_campaigns.csv. A fresh Git checkout excludes
-local CSVs. Use `python generate_mock_data.py` to recreate the sample from
-seed 42 if missing. This command overwrites the sample.
+The sample generator uses seed 42. Running it manually overwrites the sample.
 
 ## Three-minute walkthrough
 1. Open Overview with All time selected. Check $396,849.76 in spend,
